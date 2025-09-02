@@ -1,0 +1,26 @@
+__pycache__/
+*.pyc
+.DS_Store
+runs/
+.cache/
+.checkpoints/
+logs/
+wandb/
+data/spinexr/annotations/*.bak.json
+data/spinexr/annotations/*.json.bak
+
+# Datasets (images)
+data/spinexr/images/
+vindr_spinexr/train_images/
+vindr_spinexr/test_images/
+
+# Model weights and checkpoints
+*.pth
+*.pt
+*.onnx
+checkpoints/
+weights/
+
+# TensorBoard and vis data (covered by runs/, but in case of custom paths)
+**/events.out.tfevents.*
+**/vis_data/

@@ -1,0 +1,25 @@
+param(
+  [string]$Config = "configs/spinexr_sparse_rcnn.py",
+  [string]$WorkDir = "runs/sparse_rcnn",
+  [int]$MaxEpochs = 12,
+  [switch]$Resume
+)
+
+$cfgOpts = "train_cfg.max_epochs=$MaxEpochs"
+
+# Use env python if present for stability
+$envPy = Join-Path $env:USERPROFILE 'anaconda3\envs\spine310\python.exe'
+if (Test-Path $envPy) {
+  $py = $envPy
+} else {
+  $py = 'python'
+}
+
+$args = @('-m','mim','train','mmdet', $Config, '--work-dir', $WorkDir, '--cfg-options', $cfgOpts)
+if ($Resume) { $args += '--resume' }
+
+Write-Host "Using Python:" $py -ForegroundColor Cyan
+Write-Host "Launching:" ($py + ' ' + ($args -join ' ')) -ForegroundColor Cyan
+
+& $py @args
+
